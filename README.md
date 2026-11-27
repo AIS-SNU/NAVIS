@@ -1,6 +1,10 @@
 # NAVIS
 
-**NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search** (PVLDB, Vol. 20, No. 3). Paper (author copy): [`paper/navis_author_copy.pdf`](paper/navis_author_copy.pdf).
+[![PVLDB](https://img.shields.io/badge/PVLDB-20(3)-blue)](https://www.vldb.org/pvldb/vol20/p481-song.pdf)
+[![VLDB](https://img.shields.io/badge/VLDB-2027-blue)](https://www.vldb.org/pvldb/vol20/p481-song.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2605.11523-B31B1B)](https://arxiv.org/pdf/2605.11523)
+
+**NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search** (PVLDB, Vol. 20, No. 3 / VLDB 2027).
 
 On-SSD graph-based vector search keeps a proximity graph on SSD and compressed (PQ) vectors in memory. With concurrent updates, the bottleneck is **position seeking**: the graph traversal that finds the neighbors of every inserted vector. It explores far more vertices than a search, and the usual packed layout (vector and edge list in one 4 KiB page) drags a full vector along with every edge list it reads. NAVIS redesigns position seeking around **locality-driven decoupling** of vectors and edge lists, which it combines with convergence-aware reranking, a dynamic entrance graph, and a prioritized edge-list cache.
 
